@@ -101,3 +101,27 @@ CREATE TABLE Payment (
     CHECK (payment_status IN ('PENDING','PAID','FAILED','REFUNDED')),
     CHECK (payment_method IS NULL OR payment_method IN ('UPI','CARD','NET_BANKING','WALLET'))
 );
+
+-- 10. UPDATE CUSTOMER TABLE
+ALTER TABLE Customer
+ADD city VARCHAR(50) NOT NULL,
+ADD registered_date DATE DEFAULT (CURRENT_DATE),
+MODIFY phone VARCHAR(15) NOT NULL UNIQUE;
+
+-- 11. INSERT CUSTOMER DATA
+INSERT INTO Customer (customer_name, phone, email, city)
+VALUES
+('Arun', '9876500001', 'arun@gmail.com', 'Hyderabad'),
+('Priya', '9876500002', 'priya@gmail.com', 'Hyderabad'),
+('Rahul', '9876500003', 'rahul@gmail.com', 'Secunderabad'),
+('Sneha', '9876500004', 'sneha@gmail.com', 'Hyderabad'),
+('Kiran', '9876500005', 'kiran@gmail.com', 'Kukatpally');
+
+-- 12. INSERT MOVIE DATA
+INSERT INTO Movie (movie_name, genre, language, duration_minutes, release_date)
+VALUES
+('Pushpa 2', 'Action', 'Telugu', 200, '2024-12-05'),
+('Kalki 2898 AD', 'Sci-Fi', 'Telugu', 181, '2024-06-27'),
+('Devara', 'Action', 'Telugu', 178, '2024-09-27'),
+('Interstellar', 'Sci-Fi', 'English', 169, '2014-11-07'),
+('Inception', 'Thriller', 'English', 148, '2010-07-16');
