@@ -9,6 +9,17 @@ CREATE TABLE Customer (
     phone VARCHAR(15)
 );
 
+-- 2. MOVIE TABLE
+CREATE TABLE Movie (
+    movie_id INT PRIMARY KEY AUTO_INCREMENT,
+    movie_name VARCHAR(150) NOT NULL,
+    genre VARCHAR(50) NOT NULL,
+    language VARCHAR(50) NOT NULL,
+    duration_minutes INT NOT NULL,
+    release_date DATE,
+    CHECK (duration_minutes > 0)
+);
+
 -- 3. CINEMA TABLE
 CREATE TABLE Cinema (
     cinema_id INT PRIMARY KEY AUTO_INCREMENT,
