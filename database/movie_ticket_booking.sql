@@ -1058,3 +1058,52 @@ LIMIT 1;
 SELECT * FROM Booking
 ORDER BY total_amount DESC
 LIMIT 1;
+
+-- 171. DISPLAY ALL SUCCESSFUL PAYMENTS
+SELECT * FROM Payment
+WHERE payment_status = 'PAID';
+
+-- 172. DISPLAY PENDING PAYMENTS
+SELECT * FROM Payment
+WHERE payment_status = 'PENDING';
+
+-- 173. DISPLAY FAILED PAYMENTS
+SELECT * FROM Payment
+WHERE payment_status = 'FAILED';
+
+-- 174. DISPLAY PAYMENTS BY METHOD
+SELECT payment_method, COUNT(*) AS Total_Payments
+FROM Payment
+GROUP BY payment_method;
+
+-- 175. CALCULATE TOTAL PAID AMOUNT
+SELECT SUM(amount) AS Total_Paid
+FROM Payment
+WHERE payment_status = 'PAID';
+
+-- 176. FIND AVERAGE PAYMENT AMOUNT
+SELECT AVG(amount) AS Average_Payment
+FROM Payment;
+
+-- 177. DISPLAY LATEST PAYMENT
+SELECT * FROM Payment
+ORDER BY payment_date DESC
+LIMIT 1;
+
+-- 178. DISPLAY HIGHEST PAYMENT
+SELECT * FROM Payment
+ORDER BY amount DESC
+LIMIT 1;
+
+-- 179. DISPLAY BOOKINGS WITHOUT PAYMENT
+SELECT b.booking_id, b.total_amount
+FROM Booking b
+LEFT JOIN Payment p ON b.booking_id = p.booking_id
+WHERE p.payment_id IS NULL;
+
+-- 180. DISPLAY PAYMENT AND CUSTOMER DETAILS
+SELECT p.payment_id, c.customer_name, p.amount,
+p.payment_method, p.payment_status
+FROM Payment p
+INNER JOIN Booking b ON p.booking_id = b.booking_id
+INNER JOIN Customer c ON b.customer_id = c.customer_id;
