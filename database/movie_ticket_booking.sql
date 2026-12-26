@@ -252,3 +252,286 @@ SELECT * FROM Booking;
 SELECT * FROM Booking_Seats;
 SELECT * FROM Payment;
 
+
+-- 24. VERIFY RECORD COUNTS
+SELECT 'Customer' AS Table_Name, COUNT(*) AS Total FROM Customer
+UNION ALL
+SELECT 'Movie', COUNT(*) FROM Movie
+UNION ALL
+SELECT 'Cinema', COUNT(*) FROM Cinema
+UNION ALL
+SELECT 'Screen', COUNT(*) FROM Screen
+UNION ALL
+SELECT 'Seat', COUNT(*) FROM Seat
+UNION ALL
+SELECT 'Show', COUNT(*) FROM `Show`
+UNION ALL
+SELECT 'Booking', COUNT(*) FROM Booking
+UNION ALL
+SELECT 'Booking_Seats', COUNT(*) FROM Booking_Seats
+UNION ALL
+SELECT 'Payment', COUNT(*) FROM Payment;
+
+-- 25. DISPLAY ALL MOVIES
+SELECT * FROM Movie;
+
+-- 26. DISPLAY TELUGU MOVIES
+SELECT * FROM Movie
+WHERE language = 'Telugu';
+
+-- 27. DISPLAY ACTION MOVIES
+SELECT * FROM Movie
+WHERE genre = 'Action';
+
+-- 28. DISPLAY MOVIES BY DURATION
+SELECT * FROM Movie
+WHERE duration_minutes > 170;
+
+-- 29. DISPLAY MOVIES IN ASCENDING ORDER
+SELECT * FROM Movie
+ORDER BY movie_name ASC;
+
+-- 30. DISPLAY DISTINCT MOVIE GENRES
+SELECT DISTINCT genre FROM Movie;
+
+-- 31. TOTAL NUMBER OF MOVIES
+SELECT COUNT(*) AS Total_Movies FROM Movie;
+
+-- 32. AVERAGE MOVIE DURATION
+SELECT AVG(duration_minutes) AS Average_Duration FROM Movie;
+
+-- 33. LONGEST MOVIE
+SELECT MAX(duration_minutes) AS Longest_Duration FROM Movie;
+
+-- 34. SHORTEST MOVIE
+SELECT MIN(duration_minutes) AS Shortest_Duration FROM Movie;
+
+-- 35. NUMBER OF MOVIES IN EACH GENRE
+SELECT genre, COUNT(*) AS Total_Movies
+FROM Movie
+GROUP BY genre;
+
+-- 36. NUMBER OF CINEMAS IN EACH CITY
+SELECT city, COUNT(*) AS Total_Cinemas
+FROM Cinema
+GROUP BY city;
+
+-- 37. COUNT MOVIES BY LANGUAGE
+SELECT language, COUNT(*) AS Total_Movies
+FROM Movie
+GROUP BY language;
+
+-- 38. AVERAGE DURATION BY GENRE
+SELECT genre, AVG(duration_minutes) AS Average_Duration
+FROM Movie
+GROUP BY genre;
+
+-- 39. GENRES HAVING MORE THAN ONE MOVIE
+SELECT genre, COUNT(*) AS Total_Movies
+FROM Movie
+GROUP BY genre
+HAVING COUNT(*) > 1;
+
+-- 40. CINEMAS WITH MORE THAN ONE SCREEN
+SELECT cinema_id, COUNT(*) AS Total_Screens
+FROM Screen
+GROUP BY cinema_id
+HAVING COUNT(*) > 1;
+
+-- 41. CITIES HAVING MORE THAN ONE CINEMA
+SELECT city, COUNT(*) AS Total_Cinemas
+FROM Cinema
+GROUP BY city
+HAVING COUNT(*) > 1;
+
+-- 42. MOVIES WITH THEIR SHOW DETAILS
+SELECT m.movie_name, s.show_date, s.show_time, s.ticket_price
+FROM Movie m
+INNER JOIN `Show` s ON m.movie_id = s.movie_id;
+
+-- 43. CINEMAS WITH THEIR SCREENS
+SELECT c.cinema_name, c.city, sc.screen_name, sc.screen_type
+FROM Cinema c
+INNER JOIN Screen sc ON c.cinema_id = sc.cinema_id;
+
+-- 44. SCREENS WITH THEIR SEAT DETAILS
+SELECT sc.screen_name, se.seat_number, se.seat_type
+FROM Screen sc
+INNER JOIN Seat se ON sc.screen_id = se.screen_id;
+
+-- 45. CUSTOMER BOOKING DETAILS
+SELECT c.customer_name, b.booking_id, b.total_amount, b.booking_status
+FROM Customer c
+INNER JOIN Booking b ON c.customer_id = b.customer_id;
+
+-- 46. BOOKING WITH PAYMENT DETAILS
+SELECT b.booking_id, b.total_amount, p.payment_method, p.payment_status
+FROM Booking b
+INNER JOIN Payment p ON b.booking_id = p.booking_id;
+
+-- 47. COMPLETE MOVIE SHOW DETAILS
+SELECT m.movie_name, c.cinema_name, sc.screen_name,
+s.show_date, s.show_time, s.ticket_price
+FROM `Show` s
+INNER JOIN Movie m ON s.movie_id = m.movie_id
+INNER JOIN Screen sc ON s.screen_id = sc.screen_id
+INNER JOIN Cinema c ON sc.cinema_id = c.cinema_id;
+
+-- 48. ALL CUSTOMERS AND THEIR BOOKINGS
+SELECT c.customer_name, b.booking_id, b.total_amount
+FROM Customer c
+LEFT JOIN Booking b ON c.customer_id = b.customer_id;
+
+-- 49. ALL MOVIES AND THEIR SHOWS
+SELECT m.movie_name, s.show_id, s.show_date
+FROM Movie m
+LEFT JOIN `Show` s ON m.movie_id = s.movie_id;
+
+-- 50. ALL SCREENS AND THEIR SEATS
+SELECT sc.screen_name, se.seat_number
+FROM Screen sc
+LEFT JOIN Seat se ON sc.screen_id = se.screen_id;
+
+-- 51. CUSTOMERS WHO HAVE NOT BOOKED
+SELECT c.customer_id, c.customer_name
+FROM Customer c
+LEFT JOIN Booking b ON c.customer_id = b.customer_id
+WHERE b.booking_id IS NULL;
+
+-- 52. MOVIES WITH ABOVE-AVERAGE DURATION
+SELECT movie_name, duration_minutes
+FROM Movie
+WHERE duration_minutes > (
+    SELECT AVG(duration_minutes) FROM Movie
+);
+
+-- 53. CUSTOMERS WHO MADE BOOKINGS ABOVE AVERAGE AMOUNT
+SELECT DISTINCT c.customer_name, b.total_amount
+FROM Customer c
+INNER JOIN Booking b ON c.customer_id = b.customer_id
+WHERE b.total_amount > (
+    SELECT AVG(total_amount) FROM Booking
+);
+
+-- 54. MOVIES RELEASED AFTER A SPECIFIC YEAR
+SELECT movie_name, release_date
+FROM Movie
+WHERE YEAR(release_date) > 2024;
+
+-- 55. MOVIES WITH DURATION BETWEEN 120 AND 180 MINUTES
+SELECT movie_name, duration_minutes
+FROM Movie
+WHERE duration_minutes BETWEEN 120 AND 180;
+
+-- 56. MOVIES WITH SPECIFIC GENRES
+SELECT movie_name, genre
+FROM Movie
+WHERE genre IN ('Action', 'Comedy', 'Drama');
+
+-- 57. CUSTOMERS WHOSE NAMES START WITH 'A'
+SELECT customer_id, customer_name
+FROM Customer
+WHERE customer_name LIKE 'A%';
+
+-- 58. BOOKINGS WITH THEIR STATUS DESCRIPTION
+SELECT booking_id, total_amount,
+CASE
+    WHEN booking_status = 'CONFIRMED' THEN 'Booking Confirmed'
+    WHEN booking_status = 'PENDING' THEN 'Awaiting Confirmation'
+    WHEN booking_status = 'CANCELLED' THEN 'Booking Cancelled'
+    ELSE 'Other Status'
+END AS Status_Description
+FROM Booking;
+
+-- 59. PAYMENTS WITH THEIR STATUS DESCRIPTION
+SELECT payment_id, amount,
+CASE
+    WHEN payment_status = 'PAID' THEN 'Payment Successful'
+    WHEN payment_status = 'PENDING' THEN 'Payment Pending'
+    WHEN payment_status = 'FAILED' THEN 'Payment Failed'
+    ELSE 'Other Status'
+END AS Payment_Description
+FROM Payment;
+
+-- 60. CUSTOMER BOOKING AND MOVIE DETAILS
+SELECT c.customer_name, m.movie_name, b.booking_id, b.total_amount
+FROM Customer c
+INNER JOIN Booking b ON c.customer_id = b.customer_id
+INNER JOIN `Show` s ON b.show_id = s.show_id
+INNER JOIN Movie m ON s.movie_id = m.movie_id;
+
+-- 61. MOVIE SHOWS WITH CINEMA DETAILS
+SELECT m.movie_name, c.cinema_name, c.city, s.show_date, s.show_time
+FROM Movie m
+INNER JOIN `Show` s ON m.movie_id = s.movie_id
+INNER JOIN Screen sc ON s.screen_id = sc.screen_id
+INNER JOIN Cinema c ON sc.cinema_id = c.cinema_id;
+
+-- 62. BOOKING DETAILS WITH SEAT NUMBERS
+SELECT b.booking_id, c.customer_name, se.seat_number
+FROM Booking b
+INNER JOIN Customer c ON b.customer_id = c.customer_id
+INNER JOIN Booking_Seats bs ON b.booking_id = bs.booking_id
+INNER JOIN Seat se ON bs.seat_id = se.seat_id;
+
+-- 63. PAYMENT DETAILS WITH CUSTOMER NAMES
+SELECT c.customer_name, b.booking_id, p.amount, p.payment_method, p.payment_status
+FROM Customer c
+INNER JOIN Booking b ON c.customer_id = b.customer_id
+INNER JOIN Payment p ON b.booking_id = p.booking_id;
+
+-- 64. TOTAL SEATS IN EACH CINEMA
+SELECT c.cinema_name, COUNT(se.seat_id) AS Total_Seats
+FROM Cinema c
+INNER JOIN Screen sc ON c.cinema_id = sc.cinema_id
+INNER JOIN Seat se ON sc.screen_id = se.screen_id
+GROUP BY c.cinema_id, c.cinema_name;
+
+-- 65. TOTAL REVENUE BY CINEMA
+SELECT c.cinema_name, SUM(b.total_amount) AS Total_Revenue
+FROM Cinema c
+INNER JOIN Screen sc ON c.cinema_id = sc.cinema_id
+INNER JOIN `Show` s ON sc.screen_id = s.screen_id
+INNER JOIN Booking b ON s.show_id = b.show_id
+WHERE b.booking_status = 'CONFIRMED'
+GROUP BY c.cinema_id, c.cinema_name;
+
+-- 66. CUSTOMERS WHO HAVE MADE AT LEAST ONE BOOKING
+SELECT customer_id, customer_name
+FROM Customer c
+WHERE EXISTS (
+    SELECT 1
+    FROM Booking b
+    WHERE b.customer_id = c.customer_id
+);
+
+-- 67. MOVIES THAT HAVE NO SHOWS
+SELECT movie_id, movie_name
+FROM Movie m
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM `Show` s
+    WHERE s.movie_id = m.movie_id
+);
+
+-- 68. MOST EXPENSIVE MOVIE SHOW
+SELECT m.movie_name, s.show_date, s.show_time, s.ticket_price
+FROM Movie m
+INNER JOIN `Show` s ON m.movie_id = s.movie_id
+WHERE s.ticket_price = (
+    SELECT MAX(ticket_price) FROM `Show`
+);
+
+-- 69. HIGHEST BOOKING AMOUNT
+SELECT c.customer_name, b.booking_id, b.total_amount
+FROM Customer c
+INNER JOIN Booking b ON c.customer_id = b.customer_id
+WHERE b.total_amount = (
+    SELECT MAX(total_amount) FROM Booking
+);
+
+-- 70. TOTAL BOOKINGS BY EACH CUSTOMER
+SELECT c.customer_name, COUNT(b.booking_id) AS Total_Bookings
+FROM Customer c
+LEFT JOIN Booking b ON c.customer_id = b.customer_id
+GROUP BY c.customer_id, c.customer_name;
