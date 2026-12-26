@@ -749,3 +749,25 @@ DELIMITER ;
 
 -- VERIFY TRIGGERS
 SHOW TRIGGERS;
+
+-- 101. CREATE INDEX ON CUSTOMER NAME
+CREATE INDEX idx_customer_name ON Customer(customer_name);
+
+-- 102. CREATE INDEX ON MOVIE NAME
+CREATE INDEX idx_movie_name ON Movie(movie_name);
+
+-- 103. CREATE INDEX ON CINEMA CITY
+CREATE INDEX idx_cinema_city ON Cinema(city);
+
+-- 104. CREATE INDEX ON BOOKING STATUS
+CREATE INDEX idx_booking_status ON Booking(booking_status);
+
+-- 105. CREATE INDEX ON SHOW DATE
+CREATE INDEX idx_show_date ON `Show`(show_date);
+
+-- VERIFY INDEXES
+SHOW INDEX FROM Customer;
+SHOW INDEX FROM Movie;
+SHOW INDEX FROM Cinema;
+SHOW INDEX FROM Booking;
+SHOW INDEX FROM `Show`;
