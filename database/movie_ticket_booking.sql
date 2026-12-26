@@ -948,3 +948,28 @@ SELECT MAX(ticket_price) AS Highest_Ticket_Price FROM `Show`;
 
 -- 145. FIND LOWEST TICKET PRICE
 SELECT MIN(ticket_price) AS Lowest_Ticket_Price FROM `Show`;
+
+-- 146. FIND CUSTOMERS WITH LONG NAMES
+SELECT customer_name
+FROM Customer
+WHERE LENGTH(customer_name) > 5;
+
+-- 147. FIND MOVIES WITH RECENT RELEASES
+SELECT movie_name, release_date
+FROM Movie
+WHERE release_date >= '2022-01-01';
+
+-- 148. DISPLAY SHOWS WITH PREMIUM TICKET PRICES
+SELECT show_id, ticket_price
+FROM `Show`
+WHERE ticket_price >= 300;
+
+-- 149. DISPLAY CUSTOMERS REGISTERED IN 2026
+SELECT customer_name, registered_date
+FROM Customer
+WHERE YEAR(registered_date) = 2026;
+
+-- 150. DISPLAY BOOKINGS WITH AMOUNT ABOVE 500
+SELECT booking_id, total_amount
+FROM Booking
+WHERE total_amount > 500;
