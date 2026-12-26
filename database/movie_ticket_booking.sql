@@ -171,3 +171,30 @@ VALUES
 (10,'B1','REGULAR'),(10,'B2','RECLINER');
 
 SELECT * FROM Seat;
+
+-- 16. INSERT SHOW DATA
+INSERT INTO `Show` (movie_id, screen_id, show_date, show_time, ticket_price)
+VALUES
+(1,1,'2026-12-27','10:00:00',250),
+(2,2,'2026-12-27','13:00:00',300),
+(3,3,'2026-12-27','16:00:00',220),
+(4,4,'2026-12-27','19:00:00',350),
+(5,5,'2026-12-28','10:00:00',280),
+(1,6,'2026-12-28','13:00:00',250),
+(2,7,'2026-12-28','16:00:00',300),
+(3,8,'2026-12-28','19:00:00',220),
+(4,9,'2026-12-29','10:00:00',350),
+(5,10,'2026-12-29','13:00:00',280);
+
+SELECT * FROM `Show`;
+
+-- 17. INSERT BOOKING DATA
+INSERT INTO Booking (customer_id, show_id, total_amount, booking_status)
+VALUES
+(1,1,500,'CONFIRMED'),
+(2,2,600,'CONFIRMED'),
+(3,3,440,'PENDING'),
+(4,4,700,'CONFIRMED'),
+(5,5,560,'PENDING');
+
+SELECT * FROM Booking;
