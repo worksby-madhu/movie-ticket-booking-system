@@ -535,3 +535,91 @@ SELECT c.customer_name, COUNT(b.booking_id) AS Total_Bookings
 FROM Customer c
 LEFT JOIN Booking b ON c.customer_id = b.customer_id
 GROUP BY c.customer_id, c.customer_name;
+
+-- 71. ADD CHECK CONSTRAINT TO MOVIE DURATION
+ALTER TABLE Movie
+ADD CONSTRAINT chk_movie_duration CHECK (duration_minutes BETWEEN 60 AND 300);
+
+-- 72. ADD CHECK CONSTRAINT TO BOOKING AMOUNT
+ALTER TABLE Booking
+ADD CONSTRAINT chk_booking_amount CHECK (total_amount > 0);
+
+-- 73. MODIFY CINEMA ADDRESS COLUMN
+ALTER TABLE Cinema
+MODIFY address VARCHAR(300) NOT NULL;
+
+-- 74. ADD DEFAULT VALUE TO CUSTOMER CITY
+ALTER TABLE Customer
+ALTER city SET DEFAULT 'Hyderabad';
+
+-- 75. VIEW UPDATED TABLE STRUCTURES
+DESCRIBE Movie;
+DESCRIBE Booking;
+DESCRIBE Cinema;
+DESCRIBE Customer;
+
+-- 76. RENAME CUSTOMER CITY COLUMN
+ALTER TABLE Customer
+RENAME COLUMN city TO customer_city;
+
+-- 77. ADD A NEW COLUMN TO MOVIE
+ALTER TABLE Movie
+ADD COLUMN certification VARCHAR(10);
+
+-- 78. DROP THE CERTIFICATION COLUMN
+ALTER TABLE Movie
+DROP COLUMN certification;
+
+-- 79. VIEW CUSTOMER TABLE STRUCTURE
+DESCRIBE Customer;
+
+-- 80. VIEW MOVIE TABLE STRUCTURE
+DESCRIBE Movie;
+
+-- 81. CREATE VIEW FOR MOVIE DETAILS
+CREATE VIEW Movie_Details AS
+SELECT movie_id, movie_name, genre, language, duration_minutes
+FROM Movie;
+
+-- 82. DISPLAY MOVIE DETAILS VIEW
+SELECT * FROM Movie_Details;
+
+-- 83. CREATE VIEW FOR CUSTOMER BOOKINGS
+CREATE VIEW Customer_Bookings AS
+SELECT c.customer_name, b.booking_id, b.total_amount, b.booking_status
+FROM Customer c
+INNER JOIN Booking b ON c.customer_id = b.customer_id;
+
+-- 84. DISPLAY CUSTOMER BOOKINGS VIEW
+SELECT * FROM Customer_Bookings;
+
+-- 85. CREATE VIEW FOR PAYMENT DETAILS
+CREATE VIEW Payment_Details AS
+SELECT b.booking_id, c.customer_name, p.amount, p.payment_method, p.payment_status
+FROM Payment p
+INNER JOIN Booking b ON p.booking_id = b.booking_id
+INNER JOIN Customer c ON b.customer_id = c.customer_id;
+
+-- 86. DISPLAY PAYMENT DETAILS VIEW
+SELECT * FROM Payment_Details;
+
+-- 87. CREATE VIEW FOR CINEMA AND SCREEN DETAILS
+CREATE VIEW Cinema_Screen_Details AS
+SELECT c.cinema_name, c.city, sc.screen_name, sc.screen_type
+FROM Cinema c
+INNER JOIN Screen sc ON c.cinema_id = sc.cinema_id;
+
+-- 88. DISPLAY CINEMA AND SCREEN DETAILS
+SELECT * FROM Cinema_Screen_Details;
+
+-- 89. CREATE VIEW FOR MOVIE SHOW DETAILS
+CREATE VIEW Movie_Show_Details AS
+SELECT m.movie_name, c.cinema_name, sc.screen_name,
+s.show_date, s.show_time, s.ticket_price
+FROM `Show` s
+INNER JOIN Movie m ON s.movie_id = m.movie_id
+INNER JOIN Screen sc ON s.screen_id = sc.screen_id
+INNER JOIN Cinema c ON sc.cinema_id = c.cinema_id;
+
+-- 90. DISPLAY MOVIE SHOW DETAILS VIEW
+SELECT * FROM Movie_Show_Details;
