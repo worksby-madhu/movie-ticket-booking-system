@@ -913,3 +913,23 @@ FROM `Show`;
 -- 135. DISPLAY SHOW DAY
 SELECT show_id, DAYNAME(show_date) AS Show_Day
 FROM `Show`;
+
+-- 136. ROUND AVERAGE MOVIE DURATION
+SELECT ROUND(AVG(duration_minutes), 2) AS Average_Duration
+FROM Movie;
+
+-- 137. CEILING OF AVERAGE TICKET PRICE
+SELECT CEIL(AVG(ticket_price)) AS Average_Ticket_Price
+FROM `Show`;
+
+-- 138. FLOOR OF AVERAGE TICKET PRICE
+SELECT FLOOR(AVG(ticket_price)) AS Average_Ticket_Price
+FROM `Show`;
+
+-- 139. ABSOLUTE DIFFERENCE BETWEEN TICKET PRICES
+SELECT show_id, ABS(ticket_price - 250) AS Price_Difference
+FROM `Show`;
+
+-- 140. SQUARE ROOT OF TOTAL MOVIES
+SELECT SQRT(COUNT(*)) AS Square_Root_Total_Movies
+FROM Movie;
