@@ -856,3 +856,42 @@ ROLLBACK;
 SELECT * FROM Booking;
 SELECT * FROM Customer;
 SELECT * FROM Payment;
+
+-- 121. CONVERT CUSTOMER NAMES TO UPPERCASE
+SELECT customer_id, UPPER(customer_name) AS Customer_Name
+FROM Customer;
+
+-- 122. DISPLAY CUSTOMER NAME LENGTH
+SELECT customer_name, LENGTH(customer_name) AS Name_Length
+FROM Customer;
+
+-- 123. DISPLAY CURRENT DATE AND TIME
+SELECT NOW() AS Current_Date_Time;
+
+-- 124. DISPLAY MOVIE RELEASE YEAR
+SELECT movie_name, YEAR(release_date) AS Release_Year
+FROM Movie;
+
+-- 125. DISPLAY SHOW DATE FORMATTED
+SELECT show_id, DATE_FORMAT(show_date, '%d-%m-%Y') AS Formatted_Date
+FROM `Show`;
+
+-- 126. CONVERT MOVIE NAMES TO UPPERCASE
+SELECT movie_name, UPPER(movie_name) AS Uppercase_Name
+FROM Movie;
+
+-- 127. CONVERT MOVIE NAMES TO LOWERCASE
+SELECT movie_name, LOWER(movie_name) AS Lowercase_Name
+FROM Movie;
+
+-- 128. EXTRACT FIRST THREE CHARACTERS
+SELECT movie_name, LEFT(movie_name, 3) AS Short_Name
+FROM Movie;
+
+-- 129. EXTRACT LAST THREE CHARACTERS
+SELECT movie_name, RIGHT(movie_name, 3) AS Ending
+FROM Movie;
+
+-- 130. REMOVE EXTRA SPACES FROM CUSTOMER NAMES
+SELECT TRIM(customer_name) AS Clean_Name
+FROM Customer;
