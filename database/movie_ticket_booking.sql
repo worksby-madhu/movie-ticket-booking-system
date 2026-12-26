@@ -623,3 +623,66 @@ INNER JOIN Cinema c ON sc.cinema_id = c.cinema_id;
 
 -- 90. DISPLAY MOVIE SHOW DETAILS VIEW
 SELECT * FROM Movie_Show_Details;
+
+-- 91. PROCEDURE TO DISPLAY ALL MOVIES
+DELIMITER //
+CREATE PROCEDURE GetAllMovies()
+BEGIN
+    SELECT * FROM Movie;
+END //
+
+-- 92. PROCEDURE TO DISPLAY ALL CUSTOMERS
+CREATE PROCEDURE GetAllCustomers()
+BEGIN
+    SELECT * FROM Customer;
+END //
+
+-- 93. PROCEDURE TO DISPLAY CUSTOMER BOOKINGS
+CREATE PROCEDURE GetCustomerBookings(IN p_customer_id INT)
+BEGIN
+    SELECT c.customer_name, b.booking_id, b.total_amount, b.booking_status
+    FROM Customer c
+    INNER JOIN Booking b ON c.customer_id = b.customer_id
+    WHERE c.customer_id = p_customer_id;
+END //
+
+-- 94. PROCEDURE TO DISPLAY MOVIE SHOWS
+CREATE PROCEDURE GetMovieShows(IN p_movie_id INT)
+BEGIN
+    SELECT m.movie_name, s.show_date, s.show_time, s.ticket_price
+    FROM Movie m
+    INNER JOIN `Show` s ON m.movie_id = s.movie_id
+    WHERE m.movie_id = p_movie_id;
+END //
+
+-- 95. CREATE PROCEDURE TO DISPLAY PAYMENT DETAILS
+DELIMITER //
+
+CREATE PROCEDURE GetPaymentDetails(IN p_booking_id INT)
+BEGIN
+    SELECT *
+    FROM Payment
+    WHERE booking_id = p_booking_id;
+END //
+
+DELIMITER ;
+
+CALL GetPaymentDetails(1);
+
+SELECT * FROM Booking
+WHERE customer_id = 1;
+
+SELECT * FROM Customer
+WHERE customer_id = 1;
+
+SELECT customer_id, booking_id, total_amount, booking_status
+FROM Booking;
+
+SELECT show_id, movie_id, screen_id, show_date
+FROM `Show`;
+
+SELECT customer_id, customer_name
+FROM Customer;
+
+SELECT customer_id, customer_name FROM Customer;
+SELECT show_id, movie_id FROM `Show`;
