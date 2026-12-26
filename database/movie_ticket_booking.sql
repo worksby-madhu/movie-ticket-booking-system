@@ -1010,3 +1010,51 @@ INNER JOIN Customer c ON b.customer_id = c.customer_id
 INNER JOIN `Show` s ON b.show_id = s.show_id
 INNER JOIN Movie m ON s.movie_id = m.movie_id
 LEFT JOIN Payment p ON b.booking_id = p.booking_id;
+
+-- 161. DISPLAY CONFIRMED BOOKINGS
+SELECT * FROM Booking
+WHERE booking_status = 'CONFIRMED';
+
+-- 162. DISPLAY PENDING BOOKINGS
+SELECT * FROM Booking
+WHERE booking_status = 'PENDING';
+
+-- 163. DISPLAY CANCELLED BOOKINGS
+SELECT * FROM Booking
+WHERE booking_status = 'CANCELLED';
+
+-- 164. DISPLAY BOOKINGS IN DESCENDING ORDER
+SELECT * FROM Booking
+ORDER BY booking_date DESC;
+
+-- 165. DISPLAY BOOKINGS ABOVE 500
+SELECT * FROM Booking
+WHERE total_amount > 500;
+
+-- 166. COUNT BOOKINGS BY STATUS
+SELECT booking_status, COUNT(*) AS Total_Bookings
+FROM Booking
+GROUP BY booking_status;
+
+-- 167. TOTAL BOOKING AMOUNT BY CUSTOMER
+SELECT c.customer_name, SUM(b.total_amount) AS Total_Amount
+FROM Customer c
+INNER JOIN Booking b ON c.customer_id = b.customer_id
+GROUP BY c.customer_id, c.customer_name;
+
+-- 168. DISPLAY CUSTOMERS WITH MULTIPLE BOOKINGS
+SELECT c.customer_name, COUNT(b.booking_id) AS Total_Bookings
+FROM Customer c
+INNER JOIN Booking b ON c.customer_id = b.customer_id
+GROUP BY c.customer_id, c.customer_name
+HAVING COUNT(b.booking_id) > 1;
+
+-- 169. DISPLAY LATEST BOOKING
+SELECT * FROM Booking
+ORDER BY booking_date DESC
+LIMIT 1;
+
+-- 170. DISPLAY HIGHEST BOOKING AMOUNT
+SELECT * FROM Booking
+ORDER BY total_amount DESC
+LIMIT 1;
