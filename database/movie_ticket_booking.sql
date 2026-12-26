@@ -973,3 +973,40 @@ WHERE YEAR(registered_date) = 2026;
 SELECT booking_id, total_amount
 FROM Booking
 WHERE total_amount > 500;
+
+
+-- 151. DISPLAY ALL CUSTOMER DETAILS
+SELECT * FROM Customer;
+
+-- 152. DISPLAY ALL MOVIE DETAILS
+SELECT * FROM Movie;
+
+-- 153. DISPLAY ALL CINEMA DETAILS
+SELECT * FROM Cinema;
+
+-- 154. DISPLAY ALL SCREEN DETAILS
+SELECT * FROM Screen;
+
+-- 155. DISPLAY ALL SEAT DETAILS
+SELECT * FROM Seat;
+
+-- 156. DISPLAY ALL SHOW DETAILS
+SELECT * FROM `Show`;
+
+-- 157. DISPLAY ALL BOOKING DETAILS
+SELECT * FROM Booking;
+
+-- 158. DISPLAY ALL BOOKING SEAT DETAILS
+SELECT * FROM Booking_Seats;
+
+-- 159. DISPLAY ALL PAYMENT DETAILS
+SELECT * FROM Payment;
+
+-- 160. DISPLAY COMPLETE BOOKING AND PAYMENT DETAILS
+SELECT c.customer_name, m.movie_name, b.booking_id,
+b.total_amount, b.booking_status, p.payment_method, p.payment_status
+FROM Booking b
+INNER JOIN Customer c ON b.customer_id = c.customer_id
+INNER JOIN `Show` s ON b.show_id = s.show_id
+INNER JOIN Movie m ON s.movie_id = m.movie_id
+LEFT JOIN Payment p ON b.booking_id = p.booking_id;
