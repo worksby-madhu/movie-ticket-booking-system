@@ -686,3 +686,66 @@ FROM Customer;
 
 SELECT customer_id, customer_name FROM Customer;
 SELECT show_id, movie_id FROM `Show`;
+
+
+-- 96. CREATE TRIGGER TO PREVENT NEGATIVE PAYMENT AMOUNT
+DELIMITER //
+CREATE TRIGGER Check_Payment_Amount
+BEFORE INSERT ON Payment
+FOR EACH ROW
+BEGIN
+    IF NEW.amount < 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Payment amount cannot be negative';
+    END IF;
+END //
+DELIMITER ;
+
+-- 97. PREVENT NEGATIVE TICKET PRICES
+DELIMITER //
+CREATE TRIGGER Check_Ticket_Price
+BEFORE INSERT ON `Show`
+FOR EACH ROW
+BEGIN
+    IF NEW.ticket_price <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Ticket price must be greater than zero';
+    END IF;
+END //
+
+-- 98. PREVENT INVALID BOOKING AMOUNTS
+CREATE TRIGGER Check_Booking_Amount
+BEFORE INSERT ON Booking
+FOR EACH ROW
+BEGIN
+    IF NEW.total_amount <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Booking amount must be greater than zero';
+    END IF;
+END //
+
+-- 99. SET PAYMENT DATE AUTOMATICALLY
+CREATE TRIGGER Set_Payment_Date
+BEFORE INSERT ON Payment
+FOR EACH ROW
+BEGIN
+    IF NEW.payment_date IS NULL THEN
+        SET NEW.payment_date = CURRENT_TIMESTAMP;
+    END IF;
+END //
+
+-- 100. UPDATE BOOKING STATUS AFTER PAYMENT
+CREATE TRIGGER Update_Booking_Status
+AFTER UPDATE ON Payment
+FOR EACH ROW
+BEGIN
+    IF NEW.payment_status = 'PAID' THEN
+        UPDATE Booking
+        SET booking_status = 'CONFIRMED'
+        WHERE booking_id = NEW.booking_id;
+    END IF;
+END //
+DELIMITER ;
+
+-- VERIFY TRIGGERS
+SHOW TRIGGERS;
