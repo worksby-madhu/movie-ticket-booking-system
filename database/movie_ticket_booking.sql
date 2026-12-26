@@ -131,3 +131,43 @@ VALUES
 ('Inception', 'Thriller', 'English', 148, '2010-07-16');
 
 SELECT * FROM Movie;
+
+SELECT * FROM Cinema;
+
+-- 13. INSERT CINEMA DATA
+INSERT INTO Cinema (cinema_name, city, address)
+VALUES
+('PVR Cinemas', 'Hyderabad', 'Inorbit Mall, Madhapur'),
+('INOX', 'Hyderabad', 'GVK One Mall, Banjara Hills'),
+('AMB Cinemas', 'Hyderabad', 'Sarath City Capital Mall, Kondapur'),
+('Asian Cinemas', 'Hyderabad', 'Kukatpally'),
+('Cinepolis', 'Hyderabad', 'Manjeera Mall, Kukatpally');
+
+SELECT * FROM Cinema;
+
+-- 14. INSERT SCREEN DATA
+INSERT INTO Screen (cinema_id, screen_name, screen_type)
+VALUES
+(1,'Screen 1','STANDARD'),(1,'Screen 2','3D'),
+(2,'Screen 1','STANDARD'),(2,'Screen 2','IMAX'),
+(3,'Screen 1','IMAX'),(3,'Screen 2','4DX'),
+(4,'Screen 1','STANDARD'),(4,'Screen 2','3D'),
+(5,'Screen 1','STANDARD'),(5,'Screen 2','3D');
+
+SELECT * FROM Screen;
+
+-- 15. INSERT SEAT DATA
+INSERT INTO Seat (screen_id, seat_number, seat_type)
+VALUES
+(1,'A1','REGULAR'),(1,'A2','REGULAR'),(1,'A3','PREMIUM'),(1,'A4','PREMIUM'),
+(2,'B1','REGULAR'),(2,'B2','PREMIUM'),
+(3,'A1','REGULAR'),(3,'A2','RECLINER'),
+(4,'B1','REGULAR'),(4,'B2','PREMIUM'),
+(5,'C1','REGULAR'),(5,'C2','RECLINER'),
+(6,'C1','REGULAR'),(6,'C2','PREMIUM'),
+(7,'A1','REGULAR'),(7,'A2','PREMIUM'),
+(8,'B1','REGULAR'),(8,'B2','RECLINER'),
+(9,'A1','REGULAR'),(9,'A2','PREMIUM'),
+(10,'B1','REGULAR'),(10,'B2','RECLINER');
+
+SELECT * FROM Seat;
