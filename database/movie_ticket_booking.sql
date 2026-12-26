@@ -895,3 +895,21 @@ FROM Movie;
 -- 130. REMOVE EXTRA SPACES FROM CUSTOMER NAMES
 SELECT TRIM(customer_name) AS Clean_Name
 FROM Customer;
+
+-- 131. DISPLAY CURRENT DATE
+SELECT CURDATE() AS Current_Date;
+
+-- 132. DISPLAY CURRENT TIME
+SELECT CURTIME() AS Current_Time;
+
+-- 133. CALCULATE DAYS SINCE MOVIE RELEASE
+SELECT movie_name, DATEDIFF(CURDATE(), release_date) AS Days_Since_Release
+FROM Movie;
+
+-- 134. DISPLAY SHOW MONTH
+SELECT show_id, MONTHNAME(show_date) AS Show_Month
+FROM `Show`;
+
+-- 135. DISPLAY SHOW DAY
+SELECT show_id, DAYNAME(show_date) AS Show_Day
+FROM `Show`;
