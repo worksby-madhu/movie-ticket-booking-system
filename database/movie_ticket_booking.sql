@@ -771,3 +771,88 @@ SHOW INDEX FROM Movie;
 SHOW INDEX FROM Cinema;
 SHOW INDEX FROM Booking;
 SHOW INDEX FROM `Show`;
+
+-- 106. START TRANSACTION
+START TRANSACTION;
+
+-- 107. INSERT A NEW CUSTOMER
+INSERT INTO Customer (customer_name, phone, email, customer_city)
+VALUES ('Test Customer', '9876500010', 'testcustomer@gmail.com', 'Hyderabad');
+
+-- 108. SAVE TRANSACTION
+SAVEPOINT customer_savepoint;
+
+-- 109. VERIFY INSERTED CUSTOMER
+SELECT * FROM Customer
+WHERE email = 'testcustomer@gmail.com';
+
+-- 110. ROLLBACK TRANSACTION
+ROLLBACK;
+
+-- VERIFY ROLLBACK
+SELECT * FROM Customer
+WHERE email = 'testcustomer@gmail.com';
+
+-- 111. COMMIT TRANSACTION
+START TRANSACTION;
+UPDATE Customer
+SET customer_city = 'Hyderabad'
+WHERE customer_id = 1;
+COMMIT;
+
+-- 112. ROLLBACK UPDATE
+START TRANSACTION;
+UPDATE Customer
+SET customer_city = 'Test City'
+WHERE customer_id = 2;
+ROLLBACK;
+
+-- 113. DELETE CUSTOMER USING TRANSACTION
+START TRANSACTION;
+DELETE FROM Customer
+WHERE customer_id = 8;
+ROLLBACK;
+
+-- 114. UPDATE PAYMENT STATUS
+START TRANSACTION;
+UPDATE Payment
+SET payment_status = 'PAID'
+WHERE booking_id = 1;
+COMMIT;
+
+-- 115. VERIFY TRANSACTION RESULTS
+SELECT customer_id, customer_name, customer_city FROM Customer;
+SELECT booking_id, payment_status FROM Payment;
+
+-- 116. TRANSFER BOOKING AMOUNT EXAMPLE
+START TRANSACTION;
+UPDATE Booking
+SET total_amount = total_amount + 100
+WHERE booking_id = 1;
+COMMIT;
+
+-- 117. ROLLBACK BOOKING UPDATE
+START TRANSACTION;
+UPDATE Booking
+SET booking_status = 'CANCELLED'
+WHERE booking_id = 2;
+ROLLBACK;
+
+-- 118. UPDATE CUSTOMER DETAILS
+START TRANSACTION;
+UPDATE Customer
+SET phone = '9876500099'
+WHERE customer_id = 1;
+ROLLBACK;
+
+-- 119. UPDATE PAYMENT METHOD
+START TRANSACTION;
+UPDATE Payment
+SET payment_method = 'CARD'
+WHERE booking_id = 1;
+ROLLBACK;
+
+-- 120. VERIFY TRANSACTION RESULTS
+SELECT * FROM Booking;
+SELECT * FROM Customer;
+SELECT * FROM Payment;
