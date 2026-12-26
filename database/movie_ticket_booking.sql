@@ -198,3 +198,57 @@ VALUES
 (5,5,560,'PENDING');
 
 SELECT * FROM Booking;
+
+-- 18. INSERT BOOKING SEATS
+INSERT INTO Booking_Seats (booking_id, seat_id)
+VALUES
+(1,1),(1,2),
+(2,3),(2,4),
+(3,5),(3,6),
+(4,7),(4,8),
+(5,9),(5,10);
+
+SELECT * FROM Booking_Seats;
+
+-- 19. INSERT PAYMENT DATA
+INSERT INTO Payment (booking_id, amount, payment_date, payment_method, payment_status)
+VALUES
+(1,500,NOW(),'UPI','PAID'),
+(2,600,NOW(),'CARD','PAID'),
+(3,440,NOW(),'WALLET','PENDING'),
+(4,700,NOW(),'NET_BANKING','PAID'),
+(5,560,NOW(),'UPI','PENDING');
+
+SELECT * FROM Payment;
+
+-- 20. ADD MORE CUSTOMERS
+INSERT INTO Customer (customer_name, phone, email, city)
+VALUES
+('Anjali','9876500006','anjali@gmail.com','Madhapur'),
+('Vikram','9876500007','vikram@gmail.com','Kondapur'),
+('Divya','9876500008','divya@gmail.com','Gachibowli');
+
+-- 21. ADD MORE MOVIES
+INSERT INTO Movie (movie_name, genre, language, duration_minutes, release_date)
+VALUES
+('RRR','Action','Telugu',187,'2022-03-25'),
+('Sita Ramam','Romance','Telugu',163,'2022-08-05'),
+('The Dark Knight','Action','English',152,'2008-07-18');
+
+-- 22. ADD MORE CINEMAS
+INSERT INTO Cinema (cinema_name, city, address)
+VALUES
+('Prasads Multiplex','Hyderabad','Necklace Road'),
+('Miraj Cinemas','Hyderabad','Balanagar');
+
+-- 23. VERIFY ALL RECORDS
+SELECT * FROM Customer;
+SELECT * FROM Movie;
+SELECT * FROM Cinema;
+SELECT * FROM Screen;
+SELECT * FROM Seat;
+SELECT * FROM `Show`;
+SELECT * FROM Booking;
+SELECT * FROM Booking_Seats;
+SELECT * FROM Payment;
+
