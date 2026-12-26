@@ -933,3 +933,18 @@ FROM `Show`;
 -- 140. SQUARE ROOT OF TOTAL MOVIES
 SELECT SQRT(COUNT(*)) AS Square_Root_Total_Movies
 FROM Movie;
+
+-- 141. COUNT TOTAL CUSTOMERS
+SELECT COUNT(*) AS Total_Customers FROM Customer;
+
+-- 142. COUNT TOTAL BOOKINGS
+SELECT COUNT(*) AS Total_Bookings FROM Booking;
+
+-- 143. CALCULATE TOTAL PAYMENT AMOUNT
+SELECT SUM(amount) AS Total_Payments FROM Payment;
+
+-- 144. FIND HIGHEST TICKET PRICE
+SELECT MAX(ticket_price) AS Highest_Ticket_Price FROM `Show`;
+
+-- 145. FIND LOWEST TICKET PRICE
+SELECT MIN(ticket_price) AS Lowest_Ticket_Price FROM `Show`;
