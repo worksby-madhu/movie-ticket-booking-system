@@ -9,6 +9,7 @@ CREATE TABLE Customer (
     phone VARCHAR(15)
 );
 
+
 -- 2. MOVIE TABLE
 CREATE TABLE Movie (
     movie_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -108,7 +109,8 @@ ADD city VARCHAR(50) NOT NULL,
 ADD registered_date DATE DEFAULT (CURRENT_DATE),
 MODIFY phone VARCHAR(15) NOT NULL UNIQUE;
 
--- 11. INSERT CUSTOMER DATA
+DESCRIBE Customer;
+
 INSERT INTO Customer (customer_name, phone, email, city)
 VALUES
 ('Arun', '9876500001', 'arun@gmail.com', 'Hyderabad'),
@@ -116,6 +118,8 @@ VALUES
 ('Rahul', '9876500003', 'rahul@gmail.com', 'Secunderabad'),
 ('Sneha', '9876500004', 'sneha@gmail.com', 'Hyderabad'),
 ('Kiran', '9876500005', 'kiran@gmail.com', 'Kukatpally');
+
+SELECT * FROM Customer;
 
 -- 12. INSERT MOVIE DATA
 INSERT INTO Movie (movie_name, genre, language, duration_minutes, release_date)
@@ -125,3 +129,5 @@ VALUES
 ('Devara', 'Action', 'Telugu', 178, '2024-09-27'),
 ('Interstellar', 'Sci-Fi', 'English', 169, '2014-11-07'),
 ('Inception', 'Thriller', 'English', 148, '2010-07-16');
+
+SELECT * FROM Movie;
