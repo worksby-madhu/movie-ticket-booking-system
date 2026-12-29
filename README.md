@@ -1,95 +1,305 @@
-Movie Ticket Booking System
-A relational database project built using MySQL 8.x to manage the core data and operations of a movie ticket booking system. The project demonstrates database design, table relationships, SQL queries, constraints, views, stored procedures, triggers, indexes, and transaction handling.
-Project Overview
-The database stores information about customers, movies, cinemas, screens, seats, shows, bookings, booked seats, and payments. It uses primary keys and foreign keys to define relationships and constraints to maintain data integrity.
+# Movie Ticket Booking System
 
-This repository contains the SQL implementation and supporting project materials. It is a database project; it does not represent a deployed movie-booking website or application.
-Technology
-- DBMS: MySQL 8.x
-- Language: SQL
-- Recommended tool: MySQL Workbench
-Database Structure
-Database name: movie_ticket_booking
+**A MySQL-based database project for managing movies, cinemas, screens, shows, seats, bookings, and payments.**
 
-The project contains nine tables:
-Table	Purpose
-Customer	Stores customer details and registration information.
-Movie	Stores movie names, genres, languages, durations, and release dates.
-Cinema	Stores cinema details and locations.
-Screen	Stores screens associated with cinemas.
-Seat	Stores seats associated with screens.
-Show	Stores movie show schedules, screens, dates, times, and ticket prices.
-Booking	Stores customer bookings and their amounts and statuses.
-Booking_Seats	Connects bookings with the seats included in them.
-Payment	Stores payment amounts, dates, methods, and statuses for bookings.
-Main relationships
-- One customer can have multiple bookings.
-- One cinema can have multiple screens.
-- One screen can have multiple seats and shows.
-- One movie can have multiple shows.
-- One show can have multiple bookings.
-- One booking can contain multiple seats through Booking_Seats.
-- Each booking can have one payment record.
-SQL Concepts Demonstrated
-The script includes examples of:
-- Database and table creation
-- Primary keys and foreign keys
-- NOT NULL, UNIQUE, DEFAULT, and CHECK constraints
-- Inserting, updating, and deleting records
-- Filtering, sorting, and limiting query results
-- Aggregate functions: COUNT, SUM, AVG, MIN, and MAX
-- GROUP BY and HAVING
-- INNER JOIN and LEFT JOIN
-- Subqueries, EXISTS, and NOT EXISTS
-- Conditional expressions using CASE
-- Altering table structures
+The Movie Ticket Booking System is a relational database project developed using MySQL 8.x. It demonstrates how a movie-ticket booking platform can organize and manage customer information, movie details, cinema locations, screens, seats, show schedules, bookings, and payment records through a structured database.
+
+The project focuses on database design and SQL operations, including table relationships, constraints, joins, subqueries, views, stored procedures, triggers, indexes, and transaction management.
+
+## Project Overview
+
+A movie-ticket booking system requires a well-structured database to maintain relationships between customers, movies, cinemas, screens, seats, shows, bookings, and payments.
+
+This project provides a database structure to:
+
+- Store and manage customer information
+- Maintain movie and cinema details
+- Organize screens and seats within cinemas
+- Store movie show schedules and ticket prices
+- Record customer bookings and selected seats
+- Maintain payment details and payment status
+- Retrieve useful information through SQL queries and database objects
+
+## Project Presentation & Documentation
+
+Access the project presentation and supporting documentation:
+
+- [📊 View Movie Ticket Booking System – Project PPT](https://docs.google.com/presentation/d/1csvsp3B4dkM2jmgyvbzuxumZw35LToPW/edit?usp=drive_link)
+- [📄 View Project Documentation](https://docs.google.com/document/d/17ZaZ5Ay23ow3n5jyiBh4rQSmyenFTp7f/edit?usp=drive_link)
+- [📁 View Supporting Project File](https://drive.google.com/file/d/1Ida329C-nEpdXmdIc3rQj5zSK3xCcBzz/view?usp=drive_link)
+
+## Features
+
+### Customer Management
+- Store customer names, email addresses, phone numbers, and cities
+- Maintain customer registration dates
+- Retrieve customer details and booking history
+
+### Movie Management
+- Store movie names, genres, languages, durations, and release dates
+- Retrieve movie information using filtering and sorting queries
+
+### Cinema, Screen & Seat Management
+- Maintain cinema names, cities, and addresses
+- Associate multiple screens with a cinema
+- Store seat numbers and seat types for each screen
+
+### Show Management
+- Associate movies with screens
+- Store show dates, show times, and ticket prices
+- Retrieve show details based on movies and screens
+
+### Booking Management
+- Record customer bookings for scheduled shows
+- Store booking dates, total amounts, and booking statuses
+- Use a bridge table to associate bookings with multiple seats
+
+### Payment Management
+- Store payment amounts, dates, methods, and statuses
+- Associate payment records with bookings
+- Use triggers for payment-related validation and booking-status updates
+
+## Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Database Management System | MySQL 8.x |
+| Query Language | SQL |
+| Database Concepts | Relational Database Design, Primary Keys, Foreign Keys |
+| Development Tools | MySQL Workbench |
+| Documentation | GitHub, Google Docs |
+| Presentation | Google Slides |
+
+## Database Structure
+
+The project contains **9 relational tables**:
+
+| Table | Description |
+|---|---|
+| `Customer` | Stores customer details |
+| `Movie` | Stores movie information |
+| `Cinema` | Stores cinema details and locations |
+| `Screen` | Stores screens associated with cinemas |
+| `Seat` | Stores seats associated with screens |
+| `Show` | Stores movie show schedules and ticket prices |
+| `Booking` | Stores customer booking details |
+| `Booking_Seats` | Connects bookings with the seats selected for them |
+| `Payment` | Stores payment information for bookings |
+
+### Table Relationships
+
+- One customer can have many bookings.
+- One cinema can have many screens.
+- One screen can have many seats and many shows.
+- One movie can have many shows.
+- One show can have many bookings.
+- One booking can contain multiple seats through `Booking_Seats`.
+- One booking can have one associated payment record.
+
+`Booking_Seats` acts as a bridge table between `Booking` and `Seat`, allowing a booking to include multiple seats.
+
+## SQL Concepts Demonstrated
+
+The project covers the following SQL concepts:
+
+### Database & Table Operations
+- `CREATE DATABASE`
+- `USE`
+- `CREATE TABLE`
+- `ALTER TABLE`
+- `DROP TABLE`
+
+### Constraints
+- `PRIMARY KEY`
+- `FOREIGN KEY`
+- `NOT NULL`
+- `UNIQUE`
+- `DEFAULT`
+- `CHECK`
+
+### Data Manipulation
+- `INSERT`
+- `UPDATE`
+- `DELETE`
+
+### Data Retrieval
+- `SELECT`
+- `WHERE`
+- `DISTINCT`
+- `ORDER BY`
+- `LIMIT`
+
+### Aggregate Functions
+- `COUNT()`
+- `SUM()`
+- `AVG()`
+- `MIN()`
+- `MAX()`
+
+### Advanced Queries
+- `GROUP BY`
+- `HAVING`
+- `INNER JOIN`
+- `LEFT JOIN`
+- Subqueries
+- `EXISTS`
+- `NOT EXISTS`
+- `CASE`
+
+### Database Objects
 - Views
-- Stored procedures
+- Stored Procedures
 - Triggers
 - Indexes
-- Transactions, savepoints, commits, and rollbacks
-- String, date, and mathematical functions
-Views
-The script creates the following views:
-1. Movie_Details
-2. Customer_Bookings
-3. Payment_Details
-4. Cinema_Screen_Details
-5. Movie_Show_Details
-Stored Procedures
-- GetAllMovies()
-- GetAllCustomers()
-- GetCustomerBookings(IN p_customer_id INT)
-- GetMovieShows(IN p_movie_id INT)
-- GetPaymentDetails(IN p_booking_id INT)
-Triggers
-Trigger	Purpose
-Check_Payment_Amount	Rejects a negative payment amount on insert.
-Check_Ticket_Price	Rejects a ticket price that is zero or less on insert.
-Check_Booking_Amount	Rejects a booking amount that is zero or less on insert.
-Set_Payment_Date	Sets the payment date when it is not supplied.
-Update_Booking_Status	Sets the related booking status to CONFIRMED when a payment is updated to PAID.
-Indexes
-The script creates indexes on:
-- Customer(customer_name)
-- Movie(movie_name)
-- Cinema(city)
-- Booking(booking_status)
-- Show(show_date)
-How to Run
-1. Install and open MySQL Workbench, or another MySQL 8.x client.
-2. Create the database if it does not already exist:
+
+### Transaction Management
+- `START TRANSACTION`
+- `SAVEPOINT`
+- `COMMIT`
+- `ROLLBACK`
+
+### SQL Functions
+- String functions
+- Date functions
+- Mathematical functions
+
+## Views
+
+The project includes the following views to simplify retrieval of related information:
+
+| View | Description |
+|---|---|
+| `Movie_Details` | Displays movie-related details |
+| `Customer_Bookings` | Displays customer booking information |
+| `Payment_Details` | Displays booking and payment information |
+| `Cinema_Screen_Details` | Displays cinema and screen information |
+| `Movie_Show_Details` | Displays movie and show information |
+
+## Stored Procedures
+
+The following stored procedures are included:
+
+| Procedure | Description |
+|---|---|
+| `GetAllMovies()` | Retrieves all movie records |
+| `GetAllCustomers()` | Retrieves all customer records |
+| `GetCustomerBookings(IN p_customer_id INT)` | Retrieves bookings for a specified customer |
+| `GetMovieShows(IN p_movie_id INT)` | Retrieves shows for a specified movie |
+| `GetPaymentDetails(IN p_booking_id INT)` | Retrieves payment details for a specified booking |
+
+## Triggers
+
+The project uses triggers to apply validation and automate selected database operations.
+
+| Trigger | Purpose |
+|---|---|
+| `Check_Payment_Amount` | Prevents negative payment amounts during insertion |
+| `Check_Ticket_Price` | Prevents non-positive ticket prices during insertion |
+| `Check_Booking_Amount` | Prevents non-positive booking amounts during insertion |
+| `Set_Payment_Date` | Sets the payment date when it is `NULL` |
+| `Update_Booking_Status` | Updates the booking status to `CONFIRMED` when the payment status becomes `PAID` |
+
+## Indexes
+
+The following indexes are created to support searches on selected columns:
+
+- `idx_customer_name`
+- `idx_movie_name`
+- `idx_cinema_city`
+- `idx_booking_status`
+- `idx_show_date`
+
+## Getting Started
+
+### Prerequisites
+
+- MySQL 8.x
+- MySQL Workbench (recommended)
+- Git (optional, for cloning the repository)
+
+### Running the Project
+
+1. Clone the repository:
+
+   ```bash
+   git clone <your-repository-url>
+   ```
+
+2. Open MySQL Workbench and connect to your MySQL server.
+
+3. Create the database if it does not already exist:
+
+   ```sql
    CREATE DATABASE movie_ticket_booking;
-3. Select the database:
+   ```
+
+4. Select the database:
+
+   ```sql
    USE movie_ticket_booking;
-4. Open the project's .sql script.
-5. Execute the script in order, from the table creation section through the final queries.
-6. Review the output of the SELECT statements to verify the inserted records and query results.
-Important: Run the script against a fresh database. It creates tables, views, procedures, triggers, and indexes with fixed names, so running it again in a database where these objects already exist may produce “already exists” errors. The script also changes the Customer.city column name to customer_city; execute the sections in their intended order.
-Supporting Project Materials
-- Project Presentation
-- Project Documentation
-- Supporting Project File
-Learning Outcomes
-This project provided practical experience in designing a relational database, defining relationships between tables, writing SQL queries for different requirements, and using database objects such as views, procedures, triggers, and indexes. It also demonstrates transaction handling and data-integrity constraints in MySQL.
-Author: Madhu Lakshmi Subhadra Villa
+   ```
+
+5. Open the project SQL script in MySQL Workbench.
+
+6. Execute the script sequentially, following the order of the sections.
+
+7. Verify the tables and records:
+
+   ```sql
+   SHOW TABLES;
+
+   SELECT * FROM Customer;
+   SELECT * FROM Movie;
+   SELECT * FROM Cinema;
+   SELECT * FROM `Show`;
+   ```
+
+**Note:** Run the script in the intended order on a fresh database. Some sections create database objects with fixed names, so rerunning the complete script may produce "already exists" errors. The script also alters the `Customer` table, so execute its sections sequentially.
+
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Designing a relational database based on project requirements
+- Identifying entities and defining table relationships
+- Implementing primary keys, foreign keys, and constraints
+- Writing SQL queries to retrieve and manipulate data
+- Using joins, aggregate functions, and subqueries
+- Creating views and stored procedures
+- Implementing triggers for validation and automated updates
+- Creating indexes and working with transactions
+- Organizing a database project into structured SQL sections
+
+## Future Enhancements
+
+- Develop a frontend application for customer interaction
+- Add application-level authentication and user roles
+- Implement real-time seat availability management
+- Integrate a payment gateway in an application layer
+- Build reporting dashboards for booking and revenue analysis
+
+## Limitations
+
+- This project focuses on the MySQL database layer; it does not include a connected frontend application.
+- Payment records are stored in the database; no live payment gateway is integrated.
+- Seat selection and booking operations are represented through relational records and SQL operations, not a live booking interface.
+
+## Contributing
+
+Suggestions and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Commit with a descriptive message.
+5. Submit a pull request.
+
+## Author
+
+**Madhu Lakshmi Subhadra Villa**
+
+GitHub: [worksby-madhu](https://github.com/worksby-madhu)
+
+---
+
+*Movie Ticket Booking System — Practising relational database design and SQL through a real-world use case.*
