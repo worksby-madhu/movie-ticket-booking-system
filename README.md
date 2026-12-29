@@ -20,13 +20,20 @@ This project provides a database structure to:
 - Maintain payment details and payment status
 - Retrieve useful information through SQL queries and database objects
 
-## Project Presentation & Documentation
+##Project Resources
 
-Access the project presentation and supporting documentation:
+🎥 Project Demo
+▶ Watch Movie Ticket Booking System – Demo
 
-- [📊 View Movie Ticket Booking System – Project PPT](https://docs.google.com/presentation/d/1csvsp3B4dkM2jmgyvbzuxumZw35LToPW/edit?usp=drive_link)
-- [📄 View Project Documentation](https://docs.google.com/document/d/17ZaZ5Ay23ow3n5jyiBh4rQSmyenFTp7f/edit?usp=drive_link)
-- [📁 View Supporting Project File](https://drive.google.com/file/d/1Ida329C-nEpdXmdIc3rQj5zSK3xCcBzz/view?usp=drive_link)
+A walkthrough of the project demonstrating the database structure, SQL operations, table relationships, and practical queries.
+📊 Project Presentation
+View Movie Ticket Booking System – PPT
+
+Provides an overview of the project, its objectives, database design, tables, relationships, and SQL concepts implemented.
+📄 Project Documentation
+View Movie Ticket Booking System – Documentation
+
+Contains detailed project information, including business requirements, database structure, table descriptions, relationships, and SQL implementation.
 
 ## Features
 
